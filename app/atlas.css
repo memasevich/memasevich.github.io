@@ -15,3 +15,58 @@ html{scroll-padding-top:24px}body{background:var(--atlas-page);color:var(--ink);
 .atlas-theme-toggle{cursor:pointer;display:inline-grid;place-items:center;margin:0;min-width:42px;min-height:40px;background:var(--surface-2);color:var(--ink);border:1px solid var(--line-hard);padding:6px}.atlas-theme-toggle:hover{color:var(--atlas-accent)}.mobile-menu-head{background:var(--surface);color:var(--atlas-accent);border-color:var(--line);font-family:var(--atlas-mono)}.mobile-menu-footer{display:flex;gap:10px;align-items:center;justify-content:space-between;border-color:var(--line)}html.theme-light .mobile-menu{background:var(--paper);color:var(--ink)}.mobile-menu .atlas-theme-toggle{border-color:var(--line-hard);background:var(--surface-2);color:var(--ink)}
 .atlas-folio{margin-top:18px}.atlas-shell .atlas-focus{display:grid;grid-template-columns:1fr 1fr;gap:23px;border-top:1px solid var(--line);padding:20px 0 27px}.atlas-focus h2{font:400 28px/1.15 var(--atlas-serif);margin:8px 0;letter-spacing:-.035em}.atlas-focus p,.atlas-shell .about-intro{font:400 14px/1.6 var(--font-sans);color:var(--muted);max-width:64ch;margin:0}.atlas-focus-links{display:flex;flex-wrap:wrap;align-content:center;gap:8px 16px}.atlas-focus-links a{font:500 12px/1.5 var(--atlas-mono);color:var(--ink);padding:6px 0;border-bottom:1px solid var(--line)}.atlas-focus-links a:hover{color:var(--atlas-accent)}.atlas-focus-links>span{font:500 10px/1.5 var(--atlas-mono);color:var(--muted);flex-basis:100%}.atlas-public-search{margin:20px 0 0}.atlas-personal-story{margin:14px 0}.atlas-shell .about-intro{font-size:15px}.atlas-shell .work-gallery-slider,.atlas-shell .slider-container{min-width:0;overflow-wrap:anywhere}.atlas-shell .work-card .slider-showcase{grid-template-columns:1fr;gap:12px}.atlas-shell .work-card .slider-phone-wrap{max-width:100%;margin:0 auto}.atlas-shell .work-card .slider-slide-title{font-size:16px}.atlas-shell .work-card .slider-slide-desc{font-size:12px}.atlas-shell .work-card .slider-toolbar{flex-wrap:wrap}.atlas-shell .work-card .work-link{white-space:normal}.atlas-shell .work-card .project-summary{font-size:13px}.atlas-shell .contact-card{border-radius:0}.atlas-shell .work-card,.atlas-shell .localization-card{border-radius:0}.atlas-shell .work-card .work-facts{font-size:13px}.atlas-shell .localization-title h3{font:400 23px/1.15 var(--atlas-serif)}@media(max-width:680px){.atlas-shell .atlas-focus{grid-template-columns:1fr;gap:8px;padding:17px 0 20px}.atlas-focus h2{font-size:23px}.atlas-focus p{font-size:13px}.atlas-focus-links a{font-size:10px}.atlas-focus-links{gap:5px 12px}.atlas-shell .localization-title h3{font-size:21px}.atlas-shell .work-card .slider-phone-wrap{max-width:100%}}
 @media(min-width:1091px){.atlas-shell .work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Monocraft v4.2.1 — SIL OFL 1.1; body copy retains the established sans-serif stack. */
+@font-face {
+  font-family: "Monocraft";
+  src: url("/fonts/Monocraft.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --atlas-serif: "Monocraft", Georgia, serif;
+  --atlas-mono: "Monocraft", var(--font-mono);
+}
+.atlas-shell .atlas-lead h1 {
+  font-family: var(--atlas-serif); font-weight: 400;
+  font-size: clamp(58px, 5.76vw, 83px); line-height: 1.06;
+  letter-spacing: 0; margin: 21px 0 22px;
+}
+.atlas-shell .atlas-lead h1 em { font-style: normal; letter-spacing: 0; }
+.atlas-shell :is(.atlas-index-head h2,.section-head h2,.about h2,.cv-heading h2,.contact-title) {
+  font-family: var(--atlas-serif); font-size: clamp(21px, 2.64vw, 38px);
+  letter-spacing: 0; line-height: 1.22;
+}
+.atlas-shell .atlas-focus h2 {
+  font-family: var(--atlas-serif); font-weight: 400; font-size: 25px;
+  letter-spacing: 0; line-height: 1.4;
+}
+.atlas-shell .wordmark {
+  font-family: var(--atlas-mono); font-weight: 400; font-size: 22px; letter-spacing: 0;
+}
+.atlas-shell .nav-link {
+  font-family: var(--atlas-mono); font-weight: 400; font-size: 12px; letter-spacing: 0;
+}
+.atlas-shell .atlas-kicker {
+  font-family: var(--atlas-mono); font-weight: 400; font-size: 11px; letter-spacing: .02em;
+}
+.atlas-shell :is(.work-card-title h3,.localization-title h3) {
+  font-family: var(--atlas-serif); font-weight: 400; font-size: 23px;
+  letter-spacing: 0; line-height: 1.2;
+}
+.atlas-shell :is(.atlas-name,.atlas-index-nav a,.atlas-details summary) {
+  font-family: var(--atlas-mono); letter-spacing: 0; font-weight: 400; font-size: 11px;
+}
+@media(max-width:680px) {
+  .atlas-shell .atlas-lead h1 {
+    font-size: clamp(47px,14.36vw,56px); line-height: 1.12; letter-spacing: 0; margin: 16px 0 12px;
+  }
+  .atlas-shell .atlas-lead h1 em { display: block; }
+  .atlas-shell .atlas-index-head h2 { font-size: 30px; }
+  .atlas-shell .atlas-focus h2 { font-size: 21px; }
+  .atlas-shell .wordmark { font-size: 18px; }
+  .atlas-shell .atlas-kicker { font-size: 10px; }
+  .atlas-shell :is(.work-card-title h3,.localization-title h3) { font-size: 19px; }
+  .atlas-shell :is(.atlas-name,.atlas-index-nav a,.atlas-details summary) { font-size: 10px; }
+}
