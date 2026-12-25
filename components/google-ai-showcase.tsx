@@ -1,11 +1,6 @@
 'use client';
 
-import React, {
-  useState,
-  useEffect,
-  useCallback,
-  useSyncExternalStore,
-} from 'react';
+import React, { useState, useEffect, useCallback, useSyncExternalStore } from 'react';
 import { createPortal } from 'react-dom';
 import { ExternalLink, Sparkles, ZoomIn, X, CheckCircle2 } from 'lucide-react';
 
@@ -45,7 +40,7 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
   const mounted = useSyncExternalStore(
     emptySubscribe,
     () => true,
-    () => false,
+    () => false
   );
 
   const openLightbox = useCallback(() => {
@@ -84,14 +79,8 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
             type="button"
             className="google-showcase-media-wrap"
             onClick={openLightbox}
-            title={
-              ru
-                ? 'Нажмите, чтобы увеличить изображение'
-                : 'Click to enlarge image'
-            }
-            aria-label={
-              ru ? 'Увеличить Google AI Overview' : 'Enlarge Google AI Overview'
-            }
+            title={ru ? 'Нажмите, чтобы увеличить изображение' : 'Click to enlarge image'}
+            aria-label={ru ? 'Увеличить Google AI Overview' : 'Enlarge Google AI Overview'}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -103,22 +92,22 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
               loading="lazy"
               decoding="async"
             />
-            <div className="google-showcase-overlay" aria-hidden="true">
-              <span className="google-showcase-zoom-pill">
-                <ZoomIn size={14} />
-                <span>{ru ? 'УВЕЛИЧИТЬ' : 'EXPAND'}</span>
-              </span>
-            </div>
             <span className="google-showcase-tag">
               <Sparkles size={11} aria-hidden="true" />
-              GOOGLE SEARCH // AI OVERVIEW
+              GOOGLE AI OVERVIEW
             </span>
           </button>
-          <p className="google-showcase-caption">
-            {ru
-              ? 'Автоматический AI Overview от Google Search по запросу «Memasevich»'
-              : 'Automated Google Search AI Overview result for "Memasevich" query'}
-          </p>
+          <div className="google-showcase-caption-row">
+            <p className="google-showcase-caption">
+              {ru
+                ? 'Автоматический AI Overview от Google Search по запросу «Memasevich»'
+                : 'Automated Google Search AI Overview result for "Memasevich" query'}
+            </p>
+            <span className="google-showcase-hint">
+              <ZoomIn size={11} aria-hidden="true" />
+              {ru ? 'Нажмите для увеличения' : 'Click to enlarge'}
+            </span>
+          </div>
         </div>
 
         {/* Informational Column */}
@@ -128,7 +117,7 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
               <span className="showcase-dot" />
               {data.eyebrow}
             </span>
-            <span className="google-showcase-badge">{data.badge}</span>
+            <span className="google-showcase-badge">{ru ? "ПОИСКОВАЯ ВЫДАЧА" : "SEARCH RESULT"}</span>
           </div>
 
           <h3 className="google-showcase-title">{data.title}</h3>
@@ -146,9 +135,7 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
                   <CheckCircle2 size={14} />
                 </span>
                 <div>
-                  <strong className="showcase-point-title">
-                    {point.title}:
-                  </strong>{' '}
+                  <strong className="showcase-point-title">{point.title}:</strong>{' '}
                   <span className="showcase-point-desc">{point.desc}</span>
                 </div>
               </div>
@@ -156,19 +143,6 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
           </div>
 
           <div className="google-showcase-actions">
-            <button
-              type="button"
-              className="google-showcase-btn-primary"
-              onClick={openLightbox}
-            >
-              <ZoomIn size={14} aria-hidden="true" />
-              <span>
-                {ru
-                  ? 'Смотреть оригинал (1000x860)'
-                  : 'View full size (1000x860)'}
-              </span>
-            </button>
-
             {data.links.map((link) => (
               <a
                 key={link.label}
@@ -178,9 +152,7 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
                 className="google-showcase-btn-secondary"
               >
                 <span>{link.label}</span>
-                {link.badge && (
-                  <span className="showcase-btn-badge">{link.badge}</span>
-                )}
+                {link.badge && <span className="showcase-btn-badge">{link.badge}</span>}
                 <ExternalLink size={12} aria-hidden="true" />
               </a>
             ))}
@@ -189,8 +161,7 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
       </div>
 
       {/* Lightbox Modal via Portal */}
-      {mounted &&
-        isOpen &&
+      {mounted && isOpen &&
         createPortal(
           <div
             className="slider-lightbox-backdrop google-dialog-backdrop"
@@ -206,11 +177,7 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
             <div className="google-dialog-inner">
               <header className="google-dialog-header">
                 <div className="google-dialog-title">
-                  <Sparkles
-                    size={14}
-                    className="dialog-sparkle"
-                    aria-hidden="true"
-                  />
+                  <Sparkles size={14} className="dialog-sparkle" aria-hidden="true" />
                   <span>GOOGLE SEARCH // AI OVERVIEW DOSSIER: MEMASEVICH</span>
                 </div>
                 <button
@@ -241,8 +208,9 @@ export function GoogleAiShowcase({ data, locale }: GoogleAiShowcaseProps) {
               </figure>
             </div>
           </div>,
-          document.body,
+          document.body
         )}
     </div>
   );
 }
+

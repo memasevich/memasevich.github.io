@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './atlas.css';
 import { HtmlLang } from '../components/html-lang';
 
 export const metadata: Metadata = {

@@ -7,13 +7,14 @@ import {
   Languages,
   Mail,
   Send,
+  Terminal,
   Zap,
 } from 'lucide-react';
 import { ThemeToggle } from './theme-toggle';
 import { MobileNav } from './mobile-nav';
+import { AtlasArt } from './atlas-art';
 import { WorkGallerySlider, type GallerySlide } from './work-gallery-slider';
 import { GithubActivity, GithubMark } from './github-activity';
-import { BrandLogo } from './brand-logo';
 import { GoogleAiShowcase, type ShowcaseData } from './google-ai-showcase';
 
 type Accent = 'lime' | 'coral' | 'violet';
@@ -144,60 +145,56 @@ function WorkCard({
     <article
       className={`work-card work-${item.accent}${item.featured ? ' work-card-featured' : ''}`}
     >
-      <header className="work-card-head">
+      <img className="atlas-tile" src={index===2?"/atlas/tile-7.png":index===1?"/atlas/tile-1.png":"/atlas/relay.webp"} width="480" height="220" alt="" loading="lazy" /><header className="work-card-head">
         <div className="work-head-left">
-          <span>{String(index + 1).padStart(2, '0')}</span>
+          <span>T / 00{index + 1}</span>
           <span className="work-badge">{item.type}</span>
         </div>
         {item.highlightMetric && (
           <div className="work-metric-pill">
             <Zap size={12} aria-hidden="true" />
-            <span>{item.highlightMetric}</span>
+            <span>{ru ? "Сводка проекта" : "Project overview"}</span>
           </div>
         )}
       </header>
       <div className="work-card-title">
-        <h3>{item.title}</h3>
+        <StatusMark accent={item.accent} />
+        <h3>{["TSD Guard","WMS Barcode Engine","Gnomoria Optimizer"][index] || item.title}</h3>
       </div>
-      <p className="project-summary">{item.summary}</p>
-      <details className="work-details">
-        <summary>
-          {ru ? 'О проекте и технологиях' : 'Project and technology'}
-        </summary>
-        <dl className="work-facts">
-          <div>
-            <dt>{ru ? 'РОЛЬ' : 'ROLE'}</dt>
-            <dd>{item.role}</dd>
-          </div>
-          <div>
-            <dt>{ru ? 'ЗАДАЧА' : 'TASK'}</dt>
-            <dd>{item.task}</dd>
-          </div>
-          <div>
-            <dt>{ru ? 'СДЕЛАНО' : 'DONE'}</dt>
-            <dd>{item.done}</dd>
-          </div>
-          <div>
-            <dt>{ru ? 'СТАТУС' : 'STATUS'}</dt>
-            <dd className="work-status">{item.status}</dd>
-          </div>
-        </dl>
-        {item.tags && item.tags.length > 0 && (
-          <div
-            className="work-tags"
-            aria-label={ru ? 'Стек технологий' : 'Technology stack'}
-          >
-            {item.tags.map((tag) => (
-              <span className="work-tag" key={tag}>
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
-      </details>
+      <p className="atlas-card-teaser">{item.summary}</p><details className="atlas-details"><summary>{ru ? "Подробнее о проекте" : "Project details"}</summary><h4 className="atlas-original-title">{item.title}</h4><dl className="work-facts">
+        <div>
+          <dt>{ru ? 'РОЛЬ' : 'ROLE'}</dt>
+          <dd>{item.role}</dd>
+        </div>
+        <div>
+          <dt>{ru ? 'ЗАДАЧА' : 'TASK'}</dt>
+          <dd>{item.task}</dd>
+        </div>
+        <div>
+          <dt>{ru ? 'СДЕЛАНО' : 'DONE'}</dt>
+          <dd>{item.done}</dd>
+        </div>
+        <div>
+          <dt>{ru ? 'СТАТУС' : 'STATUS'}</dt>
+          <dd className="work-status">{item.status}</dd>
+        </div>
+      </dl>
+      {item.tags && item.tags.length > 0 && (
+        <div
+          className="work-tags"
+          aria-label={ru ? 'Стек технологий' : 'Technology stack'}
+        >
+          {item.tags.map((tag) => (
+            <span className="work-tag" key={tag}>
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
       {item.gallery && item.gallery.length > 0 && (
         <WorkGallerySlider items={item.gallery} locale={locale} />
       )}
+      </details>
       {item.href ? (
         <a
           className="work-link"
@@ -205,14 +202,7 @@ function WorkCard({
           target="_blank"
           rel="noopener noreferrer"
         >
-          {item.linkLabel ??
-            (item.type.includes('INTERNAL')
-              ? ru
-                ? 'Профиль GitHub'
-                : 'GitHub Profile'
-              : ru
-                ? 'Репозиторий'
-                : 'Repository')}
+          {item.linkLabel ?? (item.type.includes('INTERNAL') ? ru ? 'Профиль GitHub' : 'GitHub Profile' : ru ? 'Репозиторий' : 'Repository')}
           <ExternalLink size={14} aria-hidden="true" />
         </a>
       ) : (
@@ -319,26 +309,17 @@ export default function SitePage({
     },
   ];
   return (
-    <div className="site-shell" lang={locale}>
+    <div className="site-shell atlas-shell" lang={locale}>
+      <a className="atlas-skip" href="#works">{ru ? 'Перейти к проектам' : 'Skip to projects'}</a>
       <header className="container topbar">
         <Link
           className="wordmark"
           href={ru ? '/' : '/en'}
           aria-label="MEMASEVICH"
         >
-          <img
-            src="/mascot/mascot-m.webp"
-            alt=""
-            width="24"
-            height="24"
-            className="wordmark-mascot"
-          />
-          <span>root@</span>memasevich:<b>~$</b>
+<svg className="wordmark-mascot atlas-mark" width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><path d="M2 26V13h4V8h4v5h4v4h4v-4h4V8h4v5h4v13h-5v-9h-3v4h-4v4h-4v-4h-4v-4H7v9z" fill="currentColor"/><path d="M2 4h5v2H2zm23 0h5v2h-5z" fill="currentColor" opacity=".5"/></svg>
+          memasevich<b>.</b>
         </Link>
-        <span className="topbar-status">
-          <span className="status-dot" aria-hidden="true" />
-          SYS_ONLINE • 99.98%
-        </span>
         <nav aria-label={ru ? 'Основная навигация' : 'Main navigation'}>
           <a className="nav-link" href="#works">
             <span>01/</span>
@@ -371,7 +352,7 @@ export default function SitePage({
               EN
             </Link>
           </span>
-          <ThemeToggle />
+          <ThemeToggle locale={locale} />
         </nav>
         <MobileNav
           locale={locale}
@@ -387,173 +368,39 @@ export default function SitePage({
       </header>
 
       <main>
-        <section className="container bento-hero">
-          <div className="bento-grid">
-            {/* Bento Card 1: Profile & Identity */}
-            <div className="bento-card bento-profile">
-              <div className="bento-card-top">
-                <span className="bento-badge">
-                  <StatusMark accent="lime" />
-                  {ru ? 'ДОСТУПЕН ДЛЯ ЗАДАЧ' : 'AVAILABLE FOR WORK'}
-                </span>
-                <span className="bento-cli-tag">root@memasevich:~$</span>
-              </div>
-
-              <div className="bento-title-group">
-                <h1 className="profile-name">{heroName}</h1>
-                <p className="bento-roles">{heroRole.join(' • ')}</p>
-              </div>
-
-              <p className="bento-lead">{content.heroLead}</p>
-
-              <div className="bento-actions">
-                <a className="bento-primary-btn" href="#works">
-                  {content.primaryCta} <span aria-hidden="true">↓</span>
-                </a>
-                <a
-                  className="bento-store-link"
-                  href="https://www.rustore.ru/catalog/app/ru.botstavki.dashboard"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <span>
-                    {ru
-                      ? 'FootLiveStats в RuStore'
-                      : 'FootLiveStats on RuStore'}
-                  </span>
-                  <ExternalLink size={15} aria-hidden="true" />
-                </a>
-                <div className="bento-social-row">
-                  <a
-                    className="bento-social-btn"
-                    href="https://t.me/memasev1ch"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Telegram"
-                  >
-                    <Send size={15} aria-hidden="true" />
-                    <span>Telegram</span>
-                  </a>
-                  <a
-                    className="bento-social-btn"
-                    href="https://github.com/memasevich"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="GitHub"
-                  >
-                    <GithubMark />
-                    <span>GitHub</span>
-                  </a>
-                  <a
-                    className="bento-social-btn"
-                    href="https://boosty.to/memasevich"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    title="Boosty"
-                  >
-                    <Zap size={15} aria-hidden="true" />
-                    <span>Boosty</span>
-                  </a>
-                </div>
-              </div>
+        <section className="container atlas-hero" aria-label={ru ? 'Главная' : 'Home'}>
+          <div className="atlas-lead">
+            <div className="atlas-kicker">{ru ? 'ЖУРНАЛ НЕЗАВИСИМОГО РАЗРАБОТЧИКА' : 'AN INDEPENDENT DEVELOPER’S JOURNAL'}</div>
+            <h1>{ru ? 'Полевой' : 'Field'} <em>{ru ? 'атлас.' : 'atlas.'}</em></h1>
+            <p className="atlas-name">{heroName} · {heroRole.join(' / ')}</p>
+            <p className="atlas-intro">{content.heroLead}</p>
+            <div className="atlas-actions">
+              <a className="atlas-cta" href="#works">{ru ? 'Открыть каталог' : 'Explore the index'} <span aria-hidden="true">↓</span></a>
+              <a className="atlas-quiet" href="https://github.com/memasevich" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             </div>
-
-            <aside
-              className="hero-focus"
-              aria-label={ru ? 'Направления работы' : 'Areas of work'}
-            >
-              <span className="eyebrow">
-                {ru
-                  ? 'ОТ ИДЕИ ДО РАБОТАЮЩЕЙ СИСТЕМЫ'
-                  : 'FROM IDEA TO WORKING SYSTEM'}
-              </span>
-              <h2>
-                {ru
-                  ? 'Делаю сложное понятным.'
-                  : 'Making complex things clear.'}
-              </h2>
-              <p>
-                {ru
-                  ? 'Инфраструктура, приложения и игровые локализации. Проекты, которые можно изучить, попробовать и обсудить.'
-                  : 'Infrastructure, apps, and game localizations. Projects you can explore, try, and discuss.'}
-              </p>
-              <div className="hero-focus-links">
-                <a href="#works">
-                  <span>01</span>
-                  {ru ? 'Приложения и инструменты' : 'Apps and tools'}
-                  <span>↗</span>
-                </a>
-                <a href="#localizations">
-                  <span>02</span>
-                  {ru ? 'Игровые локализации' : 'Game localizations'}
-                  <span>↗</span>
-                </a>
-                <a href="#resume">
-                  <span>03</span>
-                  {ru ? 'Опыт и навыки' : 'Experience and skills'}
-                  <span>↗</span>
-                </a>
-              </div>
-              <span className="hero-stack">Linux / Docker / C# / Go</span>
-            </aside>
+            <div className="atlas-folio">01 ─── {ru ? 'ЛИСТ / АРХИВ' : 'FOLIO / ARCHIVE'}</div>
           </div>
+          <AtlasArt locale={locale}/>
         </section>
 
+        <section className="container atlas-focus" aria-label={ru ? "Направления работы" : "Areas of work"}>
+          <div><div className="atlas-kicker">{ru ? "ОТ ИДЕИ ДО РАБОТАЮЩЕЙ СИСТЕМЫ" : "FROM IDEA TO WORKING SYSTEM"}</div><h2>{ru ? "Делаю сложное понятным." : "Making complex things clear."}</h2><p>{ru ? "Инфраструктура, приложения и игровые локализации. Проекты, которые можно изучить, попробовать и обсудить." : "Infrastructure, apps, and game localizations. Projects you can explore, try, and discuss."}</p></div>
+          <div className="atlas-focus-links"><a href="#engineering">01 / {ru ? "Приложения и инструменты" : "Apps and tools"} ↘</a><a href="#localizations">02 / {ru ? "Игровые локализации" : "Game localizations"} ↘</a><a href="#resume">03 / {ru ? "Опыт и навыки" : "Experience and skills"} ↘</a><span>Linux / Docker / C# / Go</span></div>
+        </section>
         <section className="container works" id="works">
-          <SectionHead
-            index="01A"
-            command="ls /work/applied"
-            title={content.toolsTitle}
-            intro={content.toolsIntro}
-            icon={<Code2 aria-hidden="true" />}
-          />
-          <div className="work-grid">
-            {content.tools.map((item, index) => (
-              <WorkCard
-                item={item}
-                index={index}
-                locale={locale}
-                key={item.title}
-              />
-            ))}
-          </div>
-
-          <div className="subsection" id="localizations">
-            <SectionHead
-              index="01B"
-              command="ls /work/localization"
-              title={content.localizationTitle}
-              intro={content.localizationIntro}
-              icon={<Languages aria-hidden="true" />}
-            />
-          </div>
-
+          <div className="atlas-index-top"><span className="atlas-kicker">{ru ? '01 / УКАЗАТЕЛЬ' : '01 / DIRECTORY'}</span><span>M / 001–{String(content.tools.length + content.localizations.length).padStart(3, "0")}</span></div>
+          <div className="atlas-index-head"><h2>{ru ? 'Каталог работ' : 'Project index'}</h2><nav aria-label={ru ? 'Разделы каталога' : 'Index categories'} className="atlas-index-nav"><a href="#localizations">{content.localizationTitle} · {String(content.localizations.length).padStart(2,'0')}</a><a href="#engineering">{content.toolsTitle} · {String(content.tools.length).padStart(2,'0')}</a></nav></div>
+          <div id="localizations" className="atlas-subheading"><span>{ru ? '01A / ЛОКАЛИЗАЦИИ' : '01A / LOCALIZATIONS'}</span><p>{content.localizationIntro}</p></div>
           <div className="localization-grid">
             {content.localizations.map((game, index) => (
               <article className="localization-card" key={game.title}>
-                <span className="localization-index">
-                  LOC_NODE_0{index + 1}
-                </span>
-                <figure className="localization-media">
-                  <img
-                    src={game.image}
-                    alt={game.imageAlt}
-                    width="640"
-                    height="480"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                  <figcaption>
-                    {ru ? 'ПРОЕКТ / ЛОКАЛИЗАЦИЯ' : 'PROJECT / LOCALIZATION'}
-                  </figcaption>
-                  <span aria-hidden="true" />
-                </figure>
+                <img className="atlas-tile" alt="" src={index === 0 ? "/atlas/lexicon.webp" : `/atlas/tile-${index}.png`} width="480" height="220" loading="lazy" /><span className="localization-index">L / 00{index + 1}</span>
                 <div className="localization-title">
                   <Languages size={18} aria-hidden="true" />
-                  <span className="game-code">GAME / RU</span>
+                  
                   <h3>{game.title}</h3>
                 </div>
-                <dl>
+                <p className="atlas-card-teaser">{game.area}</p><details className="atlas-details"><summary>{ru ? "Подробнее о проекте" : "Project details"}</summary><figure className="localization-media"><img src={game.image} alt={game.imageAlt} width="640" height="480" loading="lazy" decoding="async"/></figure><dl>
                   <div>
                     <dt>{ru ? 'ОБЛАСТЬ' : 'AREA'}</dt>
                     <dd>{game.area}</dd>
@@ -579,10 +426,10 @@ export default function SitePage({
                 )}
 
                 {game.highlights && game.highlights.length > 0 && (
-                  <details className="localization-highlights-box project-details">
-                    <summary className="highlights-title">
+                  <div className="localization-highlights-box">
+                    <span className="highlights-title">
                       {ru ? 'АРХИТЕКТУРА И ДЕТАЛИ' : 'ARCHITECTURE & DETAILS'}
-                    </summary>
+                    </span>
                     <ul className="localization-highlights">
                       {game.highlights.map((hl) => (
                         <li key={hl}>
@@ -593,10 +440,10 @@ export default function SitePage({
                         </li>
                       ))}
                     </ul>
-                  </details>
+                  </div>
                 )}
 
-                <small>{game.note}</small>
+                <small>{game.note}</small></details>
 
                 <div className="localization-links-row">
                   {game.links && game.links.length > 0 ? (
@@ -627,27 +474,29 @@ export default function SitePage({
               </article>
             ))}
           </div>
-        </section>
+          <div id="engineering" className="atlas-subheading">
+          <SectionHead
+            index="01A"
+            command="ls /work/applied"
+            title={content.toolsTitle}
+            intro={content.toolsIntro}
+            icon={<Code2 aria-hidden="true" />}
+          />
+          </div><div className="work-grid">
+            {content.tools.map((item, index) => (
+              <WorkCard
+                item={item}
+                index={index}
+                locale={locale}
+                key={item.title}
+              />
+            ))}
+          </div>
 
-        <section className="container community-context">
-          <details className="additional-context">
-            <summary>
-              {ru
-                ? 'Активность и публичные материалы'
-                : 'Activity and public materials'}
-            </summary>
-            <GithubActivity locale={locale} />
-          </details>{' '}
-          {content.showcase && (
-            <details className="additional-context">
-              <summary>
-                {ru ? 'Проекты в поиске Google' : 'Projects in Google Search'}
-              </summary>
-              <div className="showcase-container">
-                <GoogleAiShowcase data={content.showcase} locale={locale} />
-              </div>
-            </details>
+                    {content.showcase && (
+            <details className="atlas-details atlas-public-search"><summary>{ru ? "Проекты в поиске Google" : "Projects in Google Search"}</summary><div className="showcase-container"><GoogleAiShowcase data={content.showcase} locale={locale} /></div></details>
           )}
+
         </section>
 
         <section className="container about" id="about">
@@ -676,23 +525,17 @@ export default function SitePage({
             </figure>
           </div>
           <div className="about-copy">
-            <h2>{content.aboutTitle}</h2>
-            <p className="about-intro">{content.aboutText[0]}</p>
-            <details className="personal-story">
-              <summary>
-                {ru ? 'Подробнее о моём пути' : 'More about my journey'}
-              </summary>
-              <div className="about-story">
-                {content.aboutText.slice(1).map((paragraph, index) => (
-                  <p key={paragraph}>
-                    <span className="story-index">
-                      0{index + 2} / {storyLabels[index + 1]}
-                    </span>
-                    <span>{paragraph}</span>
-                  </p>
-                ))}
-              </div>
-            </details>
+            <h2>{ru ? "За терминалом" : "At the terminal"}</h2>
+            <p className="about-intro">{content.aboutText[0]}</p><details className="atlas-details atlas-personal-story"><summary>{ru ? "Подробнее о моём пути" : "More about my journey"}</summary><div className="about-story">
+              {content.aboutText.slice(1).map((paragraph, index) => (
+                <p key={paragraph}>
+                  <span className="story-index">
+                    0{index + 2} / {storyLabels[index + 1]}
+                  </span>
+                  <span>{paragraph}</span>
+                </p>
+              ))}
+            </div></details>
             <span className="about-sign">
               MEMASEVICH / INDEPENDENT / SYSTEMS
             </span>
@@ -717,6 +560,8 @@ export default function SitePage({
           </dl>
         </section>
 
+        <section className="container atlas-repository" aria-label={ru ? "GitHub" : "GitHub"}><details className="atlas-details"><summary>{ru ? "Активность и публичные материалы / GitHub" : "Activity and public materials / GitHub"}</summary><p className="atlas-demo-note">{ru ? "Иллюстративная интерактивная схема. Это не текущая статистика GitHub." : "An illustrative interactive diagram, not current GitHub statistics."}</p><GithubActivity locale={locale}/></details><a className="atlas-quiet" href="https://github.com/memasevich" target="_blank" rel="noopener noreferrer">{ru ? "Фактическая активность и репозитории на GitHub" : "Actual GitHub activity and repositories"} ↗</a></section>
+
         <section
           className="container cv-section"
           id="resume"
@@ -735,7 +580,7 @@ export default function SitePage({
                 </span>
                 <span className="cv-metrics-status">
                   <StatusMark accent="lime" />
-                  <span>10 YEARS TOTAL PRODUCTION EXPERIENCE</span>
+                  <span>{ru ? "ОПЫТ И МАСШТАБ" : "EXPERIENCE & SCALE"}</span>
                 </span>
               </div>
               <div className="cv-metrics-grid">
@@ -754,7 +599,7 @@ export default function SitePage({
             <div className="experience-log">
               <div className="cv-heading">
                 <span className="eyebrow">RESUME / 03A</span>
-                <h2>{content.experienceTitle}</h2>
+                <h2>{ru ? "Опыт работы" : "Experience"}</h2><a className="atlas-quiet atlas-resume" href="/resume.pdf" target="_blank" rel="noopener noreferrer">{ru ? "Резюме PDF ↗" : "Résumé PDF ↗"}</a>
               </div>
               <div className="exp-timeline">
                 {content.experience.map((job, idx) => (
@@ -812,7 +657,7 @@ export default function SitePage({
             <aside className="cv-sidebar">
               <div className="cv-heading">
                 <span className="eyebrow">RESUME / 03B</span>
-                <h2>{content.techStackTitle}</h2>
+                <h2>{ru ? "Технологии" : "Technology stack"}</h2>
               </div>
               <div className="stack-grid">
                 {content.techStack.map((stack) => (
@@ -881,7 +726,7 @@ export default function SitePage({
           <SectionHead
             index="04"
             command="ls /games/engineering"
-            title={content.favoriteGamesTitle}
+            title={ru ? "Миры и симуляции" : "Worlds & simulations"}
             intro={content.favoriteGamesIntro}
             icon={<Gamepad2 aria-hidden="true" />}
           />
@@ -913,11 +758,11 @@ export default function SitePage({
           <div className="container">
             <div className="contact-terminal">
               <div className="contact-prompt">
-                <span>root@memasevich:~$</span> connect --channel
+                <span>{ru ? "ПОЛЕВОЙ АТЛАС" : "FIELD ATLAS"}</span> / CONNECT
               </div>
               <div className="contact-status-meta">
                 <span className="status-mark status-lime" />
-                <span>SYS_ONLINE • FAST_RESPONSE</span>
+                <span>{ru ? "КАНАЛЫ СВЯЗИ" : "CONTACT CHANNELS"}</span>
               </div>
             </div>
 
@@ -933,27 +778,19 @@ export default function SitePage({
                   <div className="avail-header">
                     <span className="status-mark status-lime" />
                     <span>
-                      {ru ? 'СТАТУС И ВРЕМЯ ОТВЕТА' : 'STATUS & RESPONSE TIME'}
+                      {ru ? 'СОТРУДНИЧЕСТВО' : 'COLLABORATION'}
                     </span>
                   </div>
                   <p className="avail-desc">
                     {ru
-                      ? 'Рассматриваю интересные инженерные задачи, проекты по автоматизации и реверс-инжинирингу. На связи в рабочие часы по Москве.'
-                      : 'Open to high-impact infrastructure, automation, and reverse engineering challenges. Active during Moscow business hours.'}
+                      ? 'Рассматриваю интересные инженерные задачи, проекты по автоматизации и реверс-инжинирингу.'
+                      : 'Open to high-impact infrastructure, automation, and reverse engineering challenges.'}
                   </p>
-                  <div className="avail-meta">
-                    <span className="avail-tag">
-                      {ru ? '● Ответ в течение суток' : '● Response within 24h'}
-                    </span>
-                    <span className="avail-tag">
-                      {ru ? 'UTC+3 / Москва' : 'UTC+3 Timezone'}
-                    </span>
-                  </div>
                 </div>
               </div>
 
               <div className="contact-brand-column">
-                <BrandLogo variant="contact" />
+                <figure className="atlas-radio"><img src="/atlas/relay.webp" alt="" width="960" height="540" loading="lazy"/><figcaption>{ru ? "FIG. 03 / КАНАЛ СВЯЗИ" : "FIG. 03 / RELAY"}</figcaption></figure>
               </div>
             </div>
 
@@ -1001,7 +838,7 @@ export default function SitePage({
         <span>{content.footer}</span>
         <span className="footer-status">
           <StatusMark />
-          END_OF_TRANSMISSION
+          FIELD ARCHIVE
         </span>
       </footer>
     </div>

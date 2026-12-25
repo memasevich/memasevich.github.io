@@ -19,52 +19,6 @@ export const en: SiteContent = {
     'Engineering tools, automation services, and applied utilities built to solve real-world production challenges.',
   tools: [
     {
-      title: 'FOOTLIVESTATS / AI ANALYST',
-      summary:
-        'FootLiveStats combines live football statistics with AI match analysis. The Android app is published on RuStore.',
-      type: 'AI / SPORTS ANALYTICS / PRIVATE',
-      role: 'System architecture, live parsers, multi-model AI ensemble',
-      task: 'Automated live statistical aggregation and predictive modeling for match dynamics in real time.',
-      done: 'Started originally as a Telegram bot (@botstavki) before evolving into an autonomous analytics service. Multi-model AI ensemble powered by Claude, ChatGPT, DeepSeek, Kimi 3, and GLM 5.3 with deterministic code-gate filtering. Delivers high-precision pre-match/live analysis with a consistent 86–89% weekly win rate.',
-      status: 'service in production / Android app on RuStore',
-      href: 'https://www.rustore.ru/catalog/app/ru.botstavki.dashboard',
-      linkLabel: 'View app on RuStore',
-      accent: 'lime',
-      featured: true,
-      highlightMetric: '86–89% WEEKLY WIN RATE',
-      tags: [
-        'Claude',
-        'ChatGPT',
-        'DeepSeek',
-        'Kimi 3',
-        'GLM 5.3',
-        'Telegram Bot API',
-        'Python',
-        'Live Analytics',
-        'Data Aggregation',
-      ],
-      gallery: [
-        {
-          src: '/projects/footlivestats-signals.webp',
-          alt: 'FootLiveStats — live signal log and outcome verification',
-          label: 'SCREEN_01 // SIGNAL LOG (604/7D)',
-          desc: 'Verified live signal log over 7 days (604 confirmed outcomes). Deterministic code-gates filter noise to maintain a steady 86–89% weekly win rate.',
-        },
-        {
-          src: '/projects/footlivestats-chart.webp',
-          alt: 'FootLiveStats — total line flow and odds dynamics',
-          label: 'SCREEN_02 // LINE & PRICE FLOW',
-          desc: 'Real-time sync tracking of total line movement (yellow curve) and over odds. Instant detection of line shifts and value betting conditions.',
-        },
-        {
-          src: '/projects/footlivestats-ai.webp',
-          alt: 'FootLiveStats — Overseer module tactical analysis',
-          label: 'SCREEN_03 // AI ANALYZER «OVERSEER»',
-          desc: 'Deep tactical breakdown by Overseer module using Claude, ChatGPT, DeepSeek, Kimi 3, and GLM 5.3 ensemble comparing pre-match baselines with live tempo.',
-        },
-      ],
-    },
-    {
       title: 'HANDHELD TERMINAL GUARD (TSD GUARD)',
       summary:
         'An Android service that protects warehouse handheld terminals by monitoring device state and alerting when a terminal is removed from its case or left unattended.',
